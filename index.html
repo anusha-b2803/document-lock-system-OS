@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collaborative Doc Lock - Simulation</title>
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/editor.css">
+</head>
+
+<body class="dark-mode">
+    <!-- Top Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <button class="toggle-btn" id="toggle-left" title="Toggle Guide"><i class="fa-solid fa-bars"></i></button>
+            <i class="fa-solid fa-lock-open logo-icon"></i>
+            <h2>DocLock</h2>
+        </div>
+        <div class="nav-controls">
+            <button id="theme-toggle" class="nav-btn" title="Toggle Light/Dark Mode">
+                <i class="fa-solid fa-sun" id="theme-icon"></i>
+            </button>
+            <div class="active-profile">
+                <span>Process Mode:</span>
+                <strong id="current-user-name">User A</strong>
+                <div class="status-indicator online"></div>
+            </div>
+            <button class="toggle-btn" id="toggle-right" title="Toggle Dashboard"><i
+                    class="fa-solid fa-table-columns"></i></button>
+        </div>
+    </nav>
+
+    <div class="app-container">
+        <!-- Column 1: Learn & Guide Panel -->
+        <aside class="sidebar side-left" id="sidebar-left">
+            <div class="panel guide-panel">
+                <h3><i class="fa-solid fa-graduation-cap"></i> OS Concepts 101</h3>
+                <div class="guide-item">
+                    <h4><i class="fa-solid fa-circle-dot mutex"></i> Mutex (Mutual Exclusion)</h4>
+                    <p>Only **one process** can enter a "Critical Section". Click explicit pencil Icons to trigger title
+                        edits holding locks.</p>
+                </div>
+                <div class="guide-item">
+                    <h4><i class="fa-solid fa-triangle-exclamation deadlock"></i> Deadlock</h4>
+                    <p>Continuous standstill in circles. Rollbacks free assets safely.</p>
+                </div>
+            </div>
+
+            <div class="panel simulator-labs">
+                <h3><i class="fa-solid fa-flask"></i> Simulation Labs</h3>
+                <p class="lab-desc">Force interactive collisions to study OS safety algorithms.</p>
+                <div class="lab-buttons">
+                    <button class="btn btn-lab" id="btn-deadlock-lab"><i class="fa-solid fa-bug"></i> Simulate
+                        Deadlock</button>
+                    <button class="btn btn-lab reset" id="btn-reset-simulator"><i
+                            class="fa-solid fa-arrow-rotate-right"></i> Reset Pools</button>
+                </div>
+                <!-- Enhanced steps with Progress glow -->
+                <div class="deadlock-steps hidden" id="deadlock-steps-list">
+                    <h5>Simulation Trace log: <span id="sim-status" class="badge">At Rest</span></h5>
+                    <ol class="step-ol">
+                        <li data-step="0"><i class="fa-regular fa-circle"></i> Proc A locks Section 1 <span
+                                class="badge">Pending</span></li>
+                        <li data-step="1"><i class="fa-regular fa-circle"></i> Proc B locks Section 2 <span
+                                class="badge">Pending</span></li>
+                        <li data-step="2"><i class="fa-regular fa-circle"></i> Proc A requests Section 2 <span
+                                class="badge">Pending</span></li>
+                        <li data-step="3"><i class="fa-regular fa-circle"></i> Proc B requests Section 1 <span
+                                class="badge">Pending</span></li>
+                    </ol>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Column 2: Spacious Workspace -->
+        <main class="workspace">
+            <header class="workspace-header">
+                <div class="doc-info">
+                    <i class="fa-regular fa-file-lines doc-icon"></i>
+                    <div class="doc-titles">
+                        <h1>Distributed Systems Whitepaper</h1>
+                        <p>Simulating Thread Safety, Mutex, and Rollback Procedures</p>
+                    </div>
+                </div>
+                <!-- Dynamic Allocation Trigger -->
+                <button class="btn btn-lock" id="btn-add-section"><i class="fa-solid fa-plus"></i> Allocate
+                    Section</button>
+            </header>
+
+            <div class="editor-container" id="editor-sections">
+                <!-- Section 1 -->
+                <div class="section-card available" data-section-id="1">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <i class="fa-solid fa-chevron-right section-icon"></i>
+                            <input type="text" class="section-title-input"
+                                value="Section 1 – Introduction to Synchronisation" readonly>
+                            <i class="fa-solid fa-pencil edit-icon" title="Edit when lock is held"></i>
+                        </div>
+                        <div class="lock-indicator"><i class="fa-solid fa-unlock"></i> Available</div>
+                    </div>
+                    <div class="section-body">
+                        <textarea class="editor-textarea" placeholder="Start typing shared memory..."
+                            readonly></textarea>
+                    </div>
+                    <div class="section-footer">
+                        <span class="lock-holder-info"></span>
+                        <button class="btn btn-lock"><i class="fa-solid fa-lock"></i> Acquire Lock</button>
+                    </div>
+                </div>
+
+                <!-- Section 2 -->
+                <div class="section-card available" data-section-id="2">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <i class="fa-solid fa-chevron-right section-icon"></i>
+                            <input type="text" class="section-title-input"
+                                value="Section 2 – Distributed Deadlocks & Mutual Exclusion" readonly>
+                            <i class="fa-solid fa-pencil edit-icon" title="Edit when lock is held"></i>
+                        </div>
+                        <div class="lock-indicator"><i class="fa-solid fa-unlock"></i> Available</div>
+                    </div>
+                    <div class="section-body">
+                        <textarea class="editor-textarea" placeholder="Start typing shared memory..."
+                            readonly></textarea>
+                    </div>
+                    <div class="section-footer">
+                        <span class="lock-holder-info"></span>
+                        <button class="btn btn-lock"><i class="fa-solid fa-lock"></i> Acquire Lock</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Column 3: Dashboard & Context Panel -->
+        <aside class="sidebar side-right" id="sidebar-right">
+            <!-- User Switcher Context -->
+            <div class="panel user-simulator">
+                <h3><i class="fa-solid fa-user-gear"></i> Active Process Selector</h3>
+                <div class="user-switcher">
+                    <button class="user-btn active" data-user="A">Proc A</button>
+                    <button class="user-btn" data-user="B">Proc B</button>
+                    <button class="user-btn" data-user="C">Proc C</button>
+                </div>
+            </div>
+
+            <!-- Dashboard -->
+            <div class="panel dashboard">
+                <h3><i class="fa-solid fa-chart-pie"></i> Resource Monitor</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-label">Total Resources</span>
+                        <span class="stat-value" id="stat-total">2</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Locked</span>
+                        <span class="stat-value" id="stat-locked">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Available</span>
+                        <span class="stat-value" id="stat-available">2</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity Logs -->
+            <div class="panel activity-log">
+                <h3><i class="fa-solid fa-satellite-dish"></i> Engine Log Feed</h3>
+                <div class="log-container" id="log-list"></div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Deadlock Modal Alert -->
+    <div id="deadlock-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <i class="fa-solid fa-skull-crossbones modal-icon"></i>
+                <h3>Deadlock State Detected!</h3>
+            </div>
+            <div class="modal-body">
+                <p><strong>Mutual Blocking (Circular Wait Condition):</strong></p>
+                <ul>
+                    <li><span class="proc">Proc A</span> holds <span class="res">Res 1</span> while waiting for <span
+                            class="res">Res 2</span></li>
+                    <li><span class="proc">Proc B</span> holds <span class="res">Res 2</span> while waiting for <span
+                            class="res">Res 1</span></li>
+                </ul>
+                <p class="modal-warning">Rollback and Preemption strategies are required to resolve safe paths otherwise
+                    execution stays frozen.</p>
+
+                <!-- Dynamic Solvers Steps List inside Modal -->
+                <div id="rollback-steps-container" class="hidden">
+                    <p><strong>Preemption Rollback solver Steps:</strong></p>
+                    <ul id="rollback-steps-ol" class="step-ol" style="margin-top: 5px;">
+                        <li data-solve="0"><i class="fa-regular fa-circle"></i> Preempting Proc B locks on Section 2
+                            <span class="badge">Pending</span></li>
+                        <li data-solve="1"><i class="fa-regular fa-circle"></i> Allocating Section 2 access back to Proc
+                            A <span class="badge">Pending</span></li>
+                        </ol>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-lock solve-btn" id="btn-rollback"><i class="fa-solid fa-shield-halved"></i> Solve
+                    deadlock (Preemption)</button>
+                <button class="btn btn-lock" id="btn-close-modal">Dismiss Alert</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/userManager.js"></script>
+    <script src="js/lockManager.js"></script>
+    <script src="js/uiController.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
