@@ -251,6 +251,7 @@ document.addEventListener('DOMContentLoaded', () => {
             lockManager.releaseLock(id, {id: 'force'});
             lockManager.updateContent(id, ""); // Clear content
         });
+        uiController.clearLogs();
         uiController.addLog("Simulation state and contents reset.", "system");
         uiController.renderSections(lockManager.locks, userManager.getCurrentUser());
         uiController.updateStats(lockManager.getStats());

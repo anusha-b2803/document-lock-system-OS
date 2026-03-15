@@ -25,6 +25,10 @@ class UIController {
         this.logList.scrollTop = this.logList.scrollHeight;
     }
 
+    clearLogs() {
+        if (this.logList) this.logList.innerHTML = "";
+    }
+
     updateUserDisplay(user) {
         if (this.currentUserDisplay) this.currentUserDisplay.innerText = user.name;
     }
